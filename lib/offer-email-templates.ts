@@ -118,47 +118,41 @@ function wideStage(options: {
     )
     .join("");
   const title = options.wide ? "The Medievals" : options.title;
-  const titleSize = options.wide ? 34 : 26;
+  const titleSize = options.wide ? 32 : 24;
   const copy = options.wide ? essay : options.bodyHtml;
-  const badge = options.sample
-    ? `<p class="folio-badge" style="margin:0 0 10px;padding:6px 10px;background:${c.parchmentDeep};border:1px solid ${c.ruleStrong};color:${c.vermilion};font-size:11px;letter-spacing:0.14em;text-transform:uppercase;text-align:center;">Próbny układ wizytówki</p>`
-    : "";
   const linkCell = (href: string, label: string) =>
-    `<td align="center" style="padding:4px 18px;"><a class="folio-link" href="${href}" style="color:${c.vermilion};text-decoration:none;font-size:14px;line-height:1.3;">${escapeHtml(label)}</a></td>`;
+    `<td align="center" style="padding:5px 10px;"><a class="folio-link" href="${href}" style="color:${c.vermilion};text-decoration:none;font-size:13px;line-height:1.3;">${escapeHtml(label)}</a></td>`;
 
   return `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
       <tr>
-        <td width="360" valign="middle" style="width:360px;padding:0 28px 0 0;">
-          <img src="${site}/email/ensemble.jpg" width="340" alt="The Medievals" style="display:block;width:340px;max-width:340px;height:auto;border:0;" />
+        <td width="400" valign="middle" style="width:400px;padding:0 22px 0 0;">
+          <img src="${site}/email/ensemble-wide.jpg" width="400" alt="The Medievals" style="display:block;width:400px;max-width:400px;height:auto;border:0;" />
         </td>
-        <td valign="middle" style="padding:0;">
-          ${badge}
+        <td valign="middle" style="padding:0 0 0 4px;">
           ${
             options.wide
               ? ""
               : `<p class="folio-brand" style="margin:0;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:${c.vermilion};font-weight:700;text-align:center;">The Medievals</p>
           <p class="folio-ink-soft" style="margin:6px 0 0;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:${c.inkSoft};text-align:center;">${escapeHtml(options.eyebrow)}</p>`
           }
-          <h1 class="folio-ink" style="margin:${options.wide ? "0" : "8px"} 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:${titleSize}px;line-height:1.15;font-weight:700;text-align:center;color:${c.ink};">
+          <h1 class="folio-ink" style="margin:${options.wide ? "0" : "8px"} 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:${titleSize}px;line-height:1.15;font-weight:700;text-align:center;color:${c.ink};">
             ${escapeHtml(title)}
           </h1>
           ${copy}
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
             <tr>
-              <td align="center" style="padding-top:6px;">
+              <td align="center" style="padding-top:4px;">
                 <a class="folio-cta" href="${site}/pl#kontakt" style="display:inline-block;padding:12px 22px;background:${c.vermilion};color:${c.parchment};text-decoration:none;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;border:1px solid ${c.vermilionDeep};">${escapeHtml(options.ctaLabel ?? "Zapytaj o termin")}</a>
               </td>
             </tr>
           </table>
-        </td>
-      </tr>
-      <tr>
-        <td colspan="2" align="center" style="padding:18px 4px 0;">
-          <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto;">
+          <table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px auto 0;">
             <tr>
               ${linkCell(siteConfig.social.instagram, "Instagram")}
               ${linkCell(siteConfig.social.facebook, "Facebook")}
+            </tr>
+            <tr>
               ${linkCell(siteConfig.social.youtube, "YouTube")}
               ${linkCell(telHref(), phoneLabel)}
             </tr>
@@ -190,11 +184,7 @@ function shell(options: {
 }) {
   const shellWidth = WIDE_W;
 
-  const badge = options.sample
-    ? `<p class="folio-badge" style="margin:0 0 14px;padding:7px 12px;background:${c.parchmentDeep};border:1px solid ${c.ruleStrong};color:${c.vermilion};font-size:11px;letter-spacing:0.14em;text-transform:uppercase;text-align:center;">
-        Próbny układ wizytówki
-      </p>`
-    : "";
+  const badge = "";
 
   const standardInner = `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
@@ -242,11 +232,6 @@ function shell(options: {
 
   const bareInner = `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
-      ${
-        options.sample
-          ? `<tr><td style="padding:12px 16px 0;">${badge}</td></tr>`
-          : ""
-      }
       <tr>
         <td>${options.bodyHtml}</td>
       </tr>
