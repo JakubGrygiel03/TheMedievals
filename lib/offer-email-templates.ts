@@ -61,14 +61,114 @@ function floralChrome(inner: string, dark = false) {
     </tr>`;
 }
 
-function withEnsemble(content: string) {
+/** Landscape Codex frame, native pixels so the flowers are not stretched. */
+const WIDE_W = 1024;
+const WIDE_H = 724;
+
+function landscapeFrame(inner: string) {
+  const url = `${site}/email/frame-wide.png`;
+  return `<tr>
+      <td class="frame-wide" align="center" valign="middle" width="${WIDE_W}" height="${WIDE_H}" background="${url}" style="width:${WIDE_W}px;height:${WIDE_H}px;padding:0;background-color:${c.parchment};background-image:url('${url}');background-repeat:no-repeat;background-position:top center;background-size:${WIDE_W}px ${WIDE_H}px;">
+        <!--[if gte mso 9]>
+        <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:${WIDE_W}px;height:${WIDE_H}px;">
+          <v:fill type="frame" src="${url}" color="${c.parchment}" />
+          <v:textbox inset="0,0,0,0">
+        <![endif]-->
+        <table role="presentation" width="${WIDE_W}" height="${WIDE_H}" cellpadding="0" cellspacing="0" style="width:${WIDE_W}px;height:${WIDE_H}px;">
+          <tr>
+            <td height="64" style="height:64px;padding:0;font-size:0;line-height:64px;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td valign="middle" height="602" style="height:602px;padding:0 60px 0 56px;">
+              ${inner}
+            </td>
+          </tr>
+          <tr>
+            <td height="58" style="height:58px;padding:0;font-size:0;line-height:58px;">&nbsp;</td>
+          </tr>
+        </table>
+        <!--[if gte mso 9]></v:textbox></v:rect><![endif]-->
+      </td>
+    </tr>`;
+}
+
+function wideStage(options: {
+  title: string;
+  eyebrow: string;
+  bodyHtml: string;
+  sample?: boolean;
+  ctaLabel?: string;
+  wide?: boolean;
+}) {
+  const digits = formatContactPhone().replace(/\D/g, "");
+  const local = digits.startsWith("48") ? digits.slice(2) : digits;
+  const phoneLabel =
+    local.length === 9
+      ? `${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`
+      : formatContactPhone();
+  const essay = [
+    "Jesteśmy sześciorgiem zawodowych muzyków, którzy pasjonują się rekonstrukcją średniowiecza.",
+    "Odtwarzamy muzykę oraz stroje od XII do XV wieku. Występujemy podczas rekonstrukcji bitew, pikników historycznych oraz eventów prywatnych, dzieląc się z odbiorcami średniowiecznymi utworami o tematyce świeckiej i sakralnej.",
+    "Podczas naszego godzinnego koncertu przybliżamy publiczności grany repertuar, opowiadamy o naszych strojach zrekonstruowanych ze średniowiecznej ikonografii oraz prezentujemy instrumenty, na których gramy, opowiadając o ich pochodzeniu i specyfice.",
+    "Dodatkowo oferujemy warsztaty tańca dawnego, angażując tym samym publiczność do czynnego uczestniczenia w naszych występach.",
+  ]
+    .map(
+      (paragraph) =>
+        `<p class="folio-ink" style="margin:0 0 10px;font-size:15px;line-height:1.45;color:${c.ink};text-align:center;">${escapeHtml(paragraph)}</p>`,
+    )
+    .join("");
+  const title = options.wide ? "The Medievals" : options.title;
+  const titleSize = options.wide ? 34 : 26;
+  const copy = options.wide ? essay : options.bodyHtml;
+  const badge = options.sample
+    ? `<p class="folio-badge" style="margin:0 0 10px;padding:6px 10px;background:${c.parchmentDeep};border:1px solid ${c.ruleStrong};color:${c.vermilion};font-size:11px;letter-spacing:0.14em;text-transform:uppercase;text-align:center;">Próbny układ wizytówki</p>`
+    : "";
+  const linkCell = (href: string, label: string) =>
+    `<td align="center" style="padding:4px 18px;"><a class="folio-link" href="${href}" style="color:${c.vermilion};text-decoration:none;font-size:14px;line-height:1.3;">${escapeHtml(label)}</a></td>`;
+
   return `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
       <tr>
-        <td class="folio-photo-col" width="300" valign="middle" style="width:300px;padding:16px 8px 16px 14px;">
-          <img class="folio-photo" src="${site}/email/ensemble.jpg" width="300" alt="Zespół The Medievals" style="display:block;width:300px;max-width:100%;height:auto;border:0;" />
+        <td width="360" valign="middle" style="width:360px;padding:0 28px 0 0;">
+          <img src="${site}/email/ensemble.jpg" width="340" alt="The Medievals" style="display:block;width:340px;max-width:340px;height:auto;border:0;" />
         </td>
-        <td class="folio-col" valign="top">${content}</td>
+        <td valign="middle" style="padding:0;">
+          ${badge}
+          ${
+            options.wide
+              ? ""
+              : `<p class="folio-brand" style="margin:0;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:${c.vermilion};font-weight:700;text-align:center;">The Medievals</p>
+          <p class="folio-ink-soft" style="margin:6px 0 0;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:${c.inkSoft};text-align:center;">${escapeHtml(options.eyebrow)}</p>`
+          }
+          <h1 class="folio-ink" style="margin:${options.wide ? "0" : "8px"} 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:${titleSize}px;line-height:1.15;font-weight:700;text-align:center;color:${c.ink};">
+            ${escapeHtml(title)}
+          </h1>
+          ${copy}
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
+            <tr>
+              <td align="center" style="padding-top:6px;">
+                <a class="folio-cta" href="${site}/pl#kontakt" style="display:inline-block;padding:12px 22px;background:${c.vermilion};color:${c.parchment};text-decoration:none;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;border:1px solid ${c.vermilionDeep};">${escapeHtml(options.ctaLabel ?? "Zapytaj o termin")}</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" align="center" style="padding:18px 4px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto;">
+            <tr>
+              ${linkCell(siteConfig.social.instagram, "Instagram")}
+              ${linkCell(siteConfig.social.facebook, "Facebook")}
+              ${linkCell(siteConfig.social.youtube, "YouTube")}
+              ${linkCell(telHref(), phoneLabel)}
+            </tr>
+          </table>
+          <p class="folio-ink-soft" style="margin:8px 0 0;font-size:13px;line-height:1.4;color:${c.inkSoft};text-align:center;">
+            <a class="folio-link" href="mailto:${escapeHtml(contact)}" style="color:${c.vermilion};text-decoration:none;">${escapeHtml(contact)}</a>
+            <span style="color:${c.gold};"> · </span>
+            <a class="folio-link" href="${site}/pl" style="color:${c.vermilion};text-decoration:none;">${escapeHtml(host)}</a>
+          </p>
+        </td>
       </tr>
     </table>`;
 }
@@ -88,7 +188,7 @@ function shell(options: {
   /** Laptop composition: dark card, photo beside the text. */
   dark?: boolean;
 }) {
-  const shellWidth = 960;
+  const shellWidth = WIDE_W;
 
   const badge = options.sample
     ? `<p class="folio-badge" style="margin:0 0 14px;padding:7px 12px;background:${c.parchmentDeep};border:1px solid ${c.ruleStrong};color:${c.vermilion};font-size:11px;letter-spacing:0.14em;text-transform:uppercase;text-align:center;">
@@ -160,8 +260,14 @@ function shell(options: {
     </table>`;
 
   const reading = standardInner;
-  const laptopInner = options.wide ? widePortraitCard() : withEnsemble(standardInner);
-  const cardBg = options.dark ? "#100e0c" : c.parchment;
+  const laptopInner = wideStage({
+    title: options.title,
+    eyebrow: options.eyebrow,
+    bodyHtml: options.bodyHtml,
+    sample: options.sample,
+    ctaLabel: options.ctaLabel,
+    wide: options.wide,
+  });
 
   return `<!DOCTYPE html>
 <html lang="pl" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -207,11 +313,11 @@ function shell(options: {
         </table>
         </div>
         <div class="layout-laptop" style="display:none;max-height:0;overflow:hidden;">
-        <table role="presentation" class="folio-shell folio-shell-laptop" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:${shellWidth}px;border:1px solid ${options.dark ? "#3a2418" : c.ruleStrong};">
+        <table role="presentation" class="folio-shell folio-shell-laptop" width="${shellWidth}" cellpadding="0" cellspacing="0" style="width:${shellWidth}px;max-width:${shellWidth}px;border:0;">
           <tr>
-            <td class="folio-mat${options.dark ? " folio-mat-dark" : ""}" style="padding:0;background:${cardBg};">
-              <table role="presentation" class="folio-card${options.dark ? " folio-card-dark" : ""}" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:${shellWidth}px;background:${cardBg};border:0;">
-                ${floralChrome(laptopInner, options.dark)}
+            <td class="folio-mat" style="padding:0;background:${c.parchment};">
+              <table role="presentation" class="folio-card" width="${shellWidth}" cellpadding="0" cellspacing="0" style="width:${shellWidth}px;background:${c.parchment};border:0;">
+                ${landscapeFrame(laptopInner)}
               </table>
             </td>
           </tr>

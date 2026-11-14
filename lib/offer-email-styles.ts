@@ -16,7 +16,14 @@ export function offerEmailHeadStyles() {
   .layout-phone { display: block !important; }
   .layout-laptop { display: none !important; max-height: 0 !important; overflow: hidden !important; mso-hide: all; }
   .folio-shell-phone { width: 100% !important; max-width: 100% !important; }
-  .folio-shell-laptop { width: 100% !important; max-width: 960px !important; }
+  .folio-shell-laptop { width: 1024px !important; max-width: 1024px !important; }
+  .frame-wide {
+    width: 1024px !important;
+    height: 724px !important;
+    background-repeat: no-repeat !important;
+    background-position: top center !important;
+    background-size: 1024px 724px !important;
+  }
   .folio-band { display: block !important; width: 645px !important; max-width: 100% !important; height: auto !important; margin: 0 auto !important; }
   .folio-pad { padding-left: 28px !important; padding-right: 28px !important; }
   .folio-title { font-size: 26px !important; line-height: 1.28 !important; }
