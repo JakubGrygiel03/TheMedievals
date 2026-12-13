@@ -2,12 +2,12 @@ import type { Locale } from "@/lib/i18n/config";
 
 /**
  * Single public catalog. Sections link here — they must not copy files on disk.
- * Hero, OG and the press photo are the same PNG.
+ * Hero, OG and the press photo share the same ensemble photograph.
  */
 export const media = {
   hero: "/hero-home.jpg",
-  ogImage: "/hero.png",
-  pressPhoto: "/hero.png",
+  ogImage: "/hero-home.jpg",
+  pressPhoto: "/hero-home.jpg",
   icon: "/icon.png",
   icon48: "/icon-48.png",
   appleIcon: "/apple-icon.png",
@@ -22,7 +22,7 @@ export const media = {
   } satisfies Record<Locale, string>,
 } as const;
 
-export const pressPhotoDownloadName = "TheMedievals-press.png";
+export const pressPhotoDownloadName = "TheMedievals-press.jpg";
 
 /** Hard cap if an upload path is ever added. Nothing in admin accepts files today. */
 export const mediaPolicy = {

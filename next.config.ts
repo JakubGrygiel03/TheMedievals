@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/:file(hero.png|icon.png|icon-48.png|apple-icon.png|favicon.ico)",
+        source: "/:file(hero-home.jpg|hero.png|icon.png|icon-48.png|apple-icon.png|favicon.ico)",
         headers: [
           {
             key: "Cache-Control",
